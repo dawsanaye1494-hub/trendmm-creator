@@ -11,6 +11,7 @@ type ResearchResponse = {
   timeRange: 'day' | 'week' | 'month' | 'year' | 'any';
   researchedAt: string;
   totalResults: number;
+  totalCredits: number;
   searches: ResearchSourceReport[];
   coverageNote: string;
   sourceNote: string;
@@ -181,7 +182,7 @@ export default function AutoResearchPage() {
           <button className="button button-primary" onClick={() => void runResearch()} disabled={loading || !configured}>
             <Search size={16} /> {loading ? 'Researching public sources…' : 'Start auto research'}
           </button>
-          <span className="muted-text">Uses up to 1 search request per selected source.</span>
+          <span className="muted-text">One basic search credit per selected source; all four lanes use four credits.</span>
         </div>
         {!configured && (
           <div className="research-setup">
@@ -208,7 +209,7 @@ export default function AutoResearchPage() {
         <section className="panel research-report">
           <div className="panel-header">
             <div><h3>Research results: {latestReport.query}</h3><p>{formatDate(latestReport.researchedAt)} · {latestReport.region === 'MM' ? 'Myanmar' : 'Global'} · {rangeLabels[latestReport.timeRange]}</p></div>
-            <span className="soft-pill">{latestReport.totalResults} results</span>
+            <span className="soft-pill">{latestReport.totalResults} results{latestReport.totalCredits ? ` · ${latestReport.totalCredits} credits` : ''}</span>
           </div>
           {latestReport.searches.map((search) => {
             const icon = sourceOptions.find((option) => option.id === search.source)?.icon ?? Globe2;
