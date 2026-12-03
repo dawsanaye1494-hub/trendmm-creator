@@ -23,6 +23,8 @@ type TavilyResponse = {
   results?: TavilyResult[];
   response_time?: number;
   error?: string;
+  detail?: { error?: string };
+  usage?: { credits?: number };
 };
 
 const allowedOrigins = new Set([
@@ -84,10 +86,11 @@ async function searchSource(
     max_results: 5,
     include_answer: true,
     include_raw_content: false,
+    include_usage: true,
   };
 
   if (config.domains) requestBody.include_domains = config.domains;
-  if (region === 'MM') requestBody.country = 'Myanmar';
+  if (region === 'MM') requestBody.country = 'myanmar';
   if (timeRange !== 'any') requestBody.time_range = timeRange;
 
   const response = await fetch('https://api.tavily.com/search', {
@@ -102,11 +105,22 @@ async function searchSource(
 
   const payload = await response.json() as TavilyResponse;
   if (!response.ok) {
-    throw new Error(payload.error || `Search provider returned HTTP ${response.status}.`);
+    throw new Error(payload.detail?.error || payload.error || `Search provider returned HTTP ${response.status}.`);
   }
 
   const results = (payload.results ?? [])
-    .filter((item) => typeof item.url === 'string' && typeof item.title === 'string')
+    .filter((item) => {
+      if (typeof item.url !== 'string' || typeof item.title !== 'string') return false;
+      try {
+        const parsed = new URL(item.url);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+        if (!config.domains) return true;
+        const host = parsed.hostname.toLowerCase();
+        return config.domains.some((domain) => host === domain || host.endsWith('.' + domain));
+      } catch {
+        return false;
+      }
+    })
     .map((item) => ({
       title: String(item.title).slice(0, 300),
       url: String(item.url),
@@ -121,6 +135,7 @@ async function searchSource(
     answer: typeof payload.answer === 'string' ? payload.answer.slice(0, 4000) : null,
     results,
     resultCount: results.length,
+    creditsUsed: typeof payload.usage?.credits === 'number' ? payload.usage.credits : null,
   };
 }
 
@@ -217,12 +232,14 @@ Deno.serve(async (req: Request) => {
   }));
 
   const totalResults = searches.reduce((sum, search) => sum + search.resultCount, 0);
+  const totalCredits = searches.reduce((sum, search) => sum + (typeof search.creditsUsed === 'number' ? search.creditsUsed : 0), 0);
   return json({
     query,
     region,
     timeRange,
     researchedAt: new Date().toISOString(),
     totalResults,
+    totalCredits,
     searches,
     coverageNote: 'These are public pages found in a web search index. Search coverage is incomplete and changes over time. Results do not include private groups, private accounts, all platform posts, or private creator analytics.',
     sourceNote: 'YouTube, Facebook and TikTok entries are publicly indexed pages on those domains, not direct platform firehose/API access.',
