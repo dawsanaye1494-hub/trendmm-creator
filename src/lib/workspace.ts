@@ -51,6 +51,39 @@ export type CalendarEntry = {
   createdAt: string;
 };
 
+export type ResearchSourceKey = 'web' | 'youtube' | 'facebook' | 'tiktok';
+
+export type ResearchResult = {
+  title: string;
+  url: string;
+  content: string;
+  score: number | null;
+  publishedAt: string | null;
+};
+
+export type ResearchSourceReport = {
+  source: ResearchSourceKey;
+  label: string;
+  answer: string | null;
+  results: ResearchResult[];
+  resultCount: number;
+  creditsUsed?: number | null;
+  error?: string;
+};
+
+export type SavedResearchReport = {
+  id: string;
+  query: string;
+  region: 'MM' | 'GLOBAL';
+  timeRange: 'day' | 'week' | 'month' | 'year' | 'any';
+  researchedAt: string;
+  totalResults: number;
+  totalCredits?: number;
+  searches: ResearchSourceReport[];
+  coverageNote: string;
+  sourceNote: string;
+};
+
 export type CreatorProfile = {
   displayName: string;
   niche: string;
@@ -65,6 +98,7 @@ export type WorkspaceData = {
   ideas: ContentIdea[];
   drafts: ContentDraft[];
   calendar: CalendarEntry[];
+  researchReports: SavedResearchReport[];
 };
 
 const STORAGE_KEY = 'trendmm-creator.workspace.v1';
@@ -81,6 +115,7 @@ const emptyWorkspace = (): WorkspaceData => ({
   ideas: [],
   drafts: [],
   calendar: [],
+  researchReports: [],
 });
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -105,6 +140,7 @@ function readWorkspace(): WorkspaceData {
       ideas: Array.isArray(value.ideas) ? value.ideas as ContentIdea[] : [],
       drafts: Array.isArray(value.drafts) ? value.drafts as ContentDraft[] : [],
       calendar: Array.isArray(value.calendar) ? value.calendar as CalendarEntry[] : [],
+      researchReports: Array.isArray(value.researchReports) ? value.researchReports as SavedResearchReport[] : [],
     };
   } catch {
     return emptyWorkspace();
@@ -176,6 +212,7 @@ export function importWorkspaceJson(raw: string): boolean {
     ideas: parsed.ideas as ContentIdea[],
     drafts: parsed.drafts as ContentDraft[],
     calendar: parsed.calendar as CalendarEntry[],
+    researchReports: Array.isArray(parsed.researchReports) ? parsed.researchReports as SavedResearchReport[] : [],
   };
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
   notify();

@@ -2,10 +2,11 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import Dashboard from './pages/Dashboard';
+import AutoResearchPage from './pages/AutoResearchPage';
 import { AccountsPage, AnalyticsPage, AudiencePage, CalendarPage, CoachPage, IdeasPage, NotificationsPage, ScriptPage, SettingsPage, TrendsPage } from './pages/GenericPage';
 
 const pageTitles: Record<string, string> = {
-  '/dashboard': 'Overview', '/accounts': 'Social Accounts', '/trends': 'Trend Explorer', '/ideas': 'Content Ideas',
+  '/dashboard': 'Overview', '/accounts': 'Social Accounts', '/trends': 'Trend Explorer', '/auto-research': 'Auto Research', '/ideas': 'Content Ideas',
   '/script-writer': 'Script Writer', '/analytics': 'Content Analytics', '/audience': 'Audience Insights',
   '/calendar': 'Content Calendar', '/creator-coach': 'Creator Coach', '/notifications': 'Notifications', '/settings': 'Settings',
 };
@@ -18,6 +19,7 @@ export default function App() {
     <Route path="/dashboard" element={<Dashboard />} />
     <Route path="/accounts" element={<AccountsPage />} />
     <Route path="/trends" element={<TrendsPage />} />
+    <Route path="/auto-research" element={<AutoResearchPage />} />
     <Route path="/ideas" element={<IdeasPage />} />
     <Route path="/script-writer" element={<ScriptPage />} />
     <Route path="/analytics" element={<AnalyticsPage />} />

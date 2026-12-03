@@ -5,3 +5,8 @@ verify_jwt = true
 
 [functions.generate-content]
 verify_jwt = true
+
+[functions.auto-research]
+# Public access is restricted by an Origin allowlist, Supabase API key check,
+# and server-side per-network rate limits inside the function.
+verify_jwt = false

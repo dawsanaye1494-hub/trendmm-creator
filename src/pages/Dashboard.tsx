@@ -1,4 +1,4 @@
-import { CalendarDays, FileText, Lightbulb, Tags } from 'lucide-react';
+import { CalendarDays, FileText, Lightbulb, Tags, Telescope } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useWorkspace } from '../lib/workspace';
 
@@ -93,7 +93,8 @@ export default function Dashboard() {
       <section className="panel">
         <div className="panel-header"><div><h3>Build your content workflow</h3><p>These tools now save real work in your browser workspace.</p></div></div>
         <div className="quick-links">
-          <Link to="/trends"><Tags size={17} /><span><b>Research trends</b><small>Check public YouTube popularity and track topics</small></span></Link>
+          <Link to="/auto-research"><Telescope size={17} /><span><b>Auto research</b><small>Search web, Facebook, YouTube and TikTok public pages</small></span></Link>
+          <Link to="/trends"><Tags size={17} /><span><b>Explore videos</b><small>Check YouTube popularity and track topics</small></span></Link>
           <Link to="/ideas"><Lightbulb size={17} /><span><b>Save content ideas</b><small>Organize topics, formats and hooks</small></span></Link>
           <Link to="/script-writer"><FileText size={17} /><span><b>Write a script</b><small>Create a structured starter and save drafts</small></span></Link>
           <Link to="/calendar"><CalendarDays size={17} /><span><b>Plan publishing</b><small>Schedule and track your content plan</small></span></Link>
