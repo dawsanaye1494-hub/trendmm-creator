@@ -1,0 +1,7 @@
+project_id = "trendmm-creator"
+
+[functions.integration-status]
+verify_jwt = true
+
+[functions.generate-content]
+verify_jwt = true
