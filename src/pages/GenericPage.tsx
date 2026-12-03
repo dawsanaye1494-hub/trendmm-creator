@@ -65,7 +65,7 @@ export function AccountsPage() {
 
 export function TrendsPage() {
   const workspace = useWorkspace();
-  const [apiKey, setApiKey] = useState(() => getSessionYouTubeKey());
+  const [apiKey] = useState(() => getSessionYouTubeKey());
   const [videos, setVideos] = useState<PopularYouTubeVideo[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -198,7 +198,7 @@ export function IdeasPage() {
           `${cleanTopic} စတင်သူတွေ ရှောင်သင့်တဲ့ အမှားများ`,
         ];
     const now = new Date().toISOString();
-    const created: ContentIdea[] = titles.map((title, index) => ({
+    const created: ContentIdea[] = titles.map((title) => ({
       id: createId(),
       title,
       topic: cleanTopic,
