@@ -1,22 +1,104 @@
-import { ArrowDownRight, ArrowUpRight, Eye, Heart, MessageCircle, Plus, Sparkles, TrendingUp, Users } from 'lucide-react';
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { topPosts, trendData, weeklyViews } from '../data/demo';
+import { CalendarDays, FileText, Lightbulb, Tags } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { useWorkspace } from '../lib/workspace';
 
-function MetricCard({ title, value, delta, icon: Icon, positive = true }: { title: string; value: string; delta: string; icon: typeof Eye; positive?: boolean }) {
-  return <div className="metric-card"><div className="metric-top"><span>{title}</span><div className="metric-icon"><Icon size={18} /></div></div><div className="metric-value">{value}</div><div className={`metric-delta ${positive ? 'positive' : 'negative'}`}>{positive ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}{delta}<span> vs previous 7 days</span></div></div>;
+function SummaryCard({ title, value, description, icon: Icon }: {
+  title: string;
+  value: number;
+  description: string;
+  icon: typeof CalendarDays;
+}) {
+  return (
+    <div className="metric-card">
+      <div className="metric-top"><span>{title}</span><div className="metric-icon"><Icon size={18} /></div></div>
+      <div className="metric-value">{value}</div>
+      <div className="metric-delta"><span>{description}</span></div>
+    </div>
+  );
 }
 
 export default function Dashboard() {
-  return <div className="page-stack">
-    <div className="demo-banner"><span className="demo-pulse" /> DEMO DATA · Connect your social accounts to replace sample metrics with real analytics.</div>
-    <section className="welcome-row"><div><div className="eyebrow">THURSDAY, DECEMBER 3, 2026</div><h2>Welcome back, Creator <span>✦</span></h2><p>Here’s what’s happening across your creator workspace.</p></div><button className="button button-primary" onClick={() => window.location.assign('/ideas')}><Plus size={17} /> Create content</button></section>
-    <div className="metric-grid"><MetricCard title="Total views" value="68.4K" delta="18.6%" icon={Eye} /><MetricCard title="Followers" value="12,840" delta="8.2%" icon={Users} /><MetricCard title="Engagement rate" value="7.8%" delta="1.4%" icon={Heart} /><MetricCard title="Published posts" value="24" delta="12.0%" icon={MessageCircle} /></div>
-    <div className="dashboard-grid">
-      <section className="panel chart-panel"><div className="panel-header"><div><h3>Content performance</h3><p>Views across connected platforms</p></div><select defaultValue="7d" aria-label="Performance period"><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="90d">Last 90 days</option></select></div><div className="chart-legend"><span><i className="legend-blue" /> Views</span><span><i className="legend-violet" /> Engagement</span></div><div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={weeklyViews} margin={{ top: 10, right: 10, left: -18, bottom: 0 }}><defs><linearGradient id="viewGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#56a4ff" stopOpacity={0.28} /><stop offset="95%" stopColor="#56a4ff" stopOpacity={0} /></linearGradient></defs><CartesianGrid stroke="#26334a" strokeDasharray="3 5" vertical={false} /><XAxis dataKey="day" stroke="#71809b" tickLine={false} axisLine={false} /><YAxis stroke="#71809b" tickLine={false} axisLine={false} tickFormatter={(v) => `${v / 1000}k`} /><Tooltip contentStyle={{ background: '#111d32', border: '1px solid #2a3b56', borderRadius: 12, color: '#edf4ff' }} /><Area type="monotone" dataKey="views" stroke="#58a6ff" strokeWidth={2.5} fill="url(#viewGradient)" /><Area type="monotone" dataKey="engagement" stroke="#a78bfa" strokeWidth={2} fill="transparent" /></AreaChart></ResponsiveContainer></div></section>
-      <section className="panel platform-panel"><div className="panel-header"><div><h3>Platform overview</h3><p>Account performance snapshot</p></div><span className="soft-pill">4 platforms</span></div>{[['YouTube','YT','#ff4d4d','32.1K','46.9%'],['TikTok','TT','#e8f2ff','18.7K','27.3%'],['Facebook','f','#5c9dff','10.2K','14.9%'],['Instagram','◎','#f58ac1','7.4K','10.9%']].map(([name,mark,color,views,share]) => <div className="platform-row" key={name}><div className="platform-mark" style={{ color }}>{mark}</div><div className="platform-info"><b>{name}</b><div className="progress-track"><i style={{ width: share, background: color }} /></div></div><div className="platform-stat"><b>{views}</b><small>{share}</small></div></div>)}</section>
+  const workspace = useWorkspace();
+  const upcoming = [...workspace.calendar]
+    .filter((item) => item.status === 'planned' || item.status === 'draft')
+    .sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt))
+    .slice(0, 4);
+  const recentIdeas = [...workspace.ideas]
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    .slice(0, 4);
+  const displayName = workspace.profile.displayName.trim() || 'Creator';
+
+  return (
+    <div className="page-stack">
+      <div className="notice-box">
+        <b>Your workspace is ready.</b>
+        <p>Your ideas, scripts, saved topics and calendar entries are stored in this browser. They are not yet synced to another device or linked to social accounts.</p>
+      </div>
+
+      <section className="welcome-row">
+        <div>
+          <div className="eyebrow">{new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase()}</div>
+          <h2>Welcome, {displayName} <span>✦</span></h2>
+          <p>Plan your next Myanmar or English creator content from one place.</p>
+        </div>
+        <Link className="button button-primary" to="/ideas"><Lightbulb size={17} /> Create an idea</Link>
+      </section>
+
+      <div className="metric-grid">
+        <SummaryCard title="Tracked topics" value={workspace.topics.length} description="Topics saved for research" icon={Tags} />
+        <SummaryCard title="Content ideas" value={workspace.ideas.length} description="Ideas in your workspace" icon={Lightbulb} />
+        <SummaryCard title="Script drafts" value={workspace.drafts.length} description="Scripts saved on this device" icon={FileText} />
+        <SummaryCard title="Planned posts" value={upcoming.length} description="Upcoming items in your calendar" icon={CalendarDays} />
+      </div>
+
+      <div className="dashboard-grid">
+        <section className="panel">
+          <div className="panel-header">
+            <div><h3>Recent content ideas</h3><p>Your latest saved ideas</p></div>
+            <Link className="text-link" to="/ideas">Manage ideas ↗</Link>
+          </div>
+          {recentIdeas.length === 0 ? (
+            <div className="empty-state compact-empty"><Lightbulb size={25} /><h3>No ideas saved yet</h3><p>Create a content idea to start building your plan.</p><Link className="button button-secondary" to="/ideas">Create your first idea</Link></div>
+          ) : (
+            <div className="topic-list">
+              {recentIdeas.map((idea) => (
+                <div className="topic-row" key={idea.id}>
+                  <div className="topic-rank"><Lightbulb size={15} /></div>
+                  <div className="topic-main"><b>{idea.title}</b><small>{idea.platform} · {idea.format} · {idea.language.toUpperCase()}</small></div>
+                  <span className="soft-pill">{idea.status}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="panel">
+          <div className="panel-header"><div><h3>Upcoming content</h3><p>Your next planned publishing slots</p></div><Link className="text-link" to="/calendar">Open calendar ↗</Link></div>
+          {upcoming.length === 0 ? (
+            <div className="empty-state compact-empty"><CalendarDays size={25} /><h3>Nothing scheduled</h3><p>Add a planned video or post to your calendar.</p><Link className="button button-secondary" to="/calendar">Plan content</Link></div>
+          ) : (
+            <div className="topic-list">
+              {upcoming.map((item) => (
+                <div className="topic-row" key={item.id}>
+                  <div className="topic-rank"><CalendarDays size={15} /></div>
+                  <div className="topic-main"><b>{item.title}</b><small>{new Date(item.scheduledAt).toLocaleString()} · {item.platform}</small></div>
+                  <span className="soft-pill">{item.status}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+
+      <section className="panel">
+        <div className="panel-header"><div><h3>Build your content workflow</h3><p>These tools now save real work in your browser workspace.</p></div></div>
+        <div className="quick-links">
+          <Link to="/trends"><Tags size={17} /><span><b>Research trends</b><small>Check public YouTube popularity and track topics</small></span></Link>
+          <Link to="/ideas"><Lightbulb size={17} /><span><b>Save content ideas</b><small>Organize topics, formats and hooks</small></span></Link>
+          <Link to="/script-writer"><FileText size={17} /><span><b>Write a script</b><small>Create a structured starter and save drafts</small></span></Link>
+          <Link to="/calendar"><CalendarDays size={17} /><span><b>Plan publishing</b><small>Schedule and track your content plan</small></span></Link>
+        </div>
+      </section>
     </div>
-    <div className="dashboard-grid lower-grid"><section className="panel"><div className="panel-header"><div><h3>Emerging Myanmar topics</h3><p>Topics gaining attention in this demo dataset</p></div><a href="/trends" className="text-link">Explore all <TrendingUp size={14} /></a></div><div className="topic-list">{trendData.slice(0, 3).map((trend, i) => <div className="topic-row" key={trend.id}><div className="topic-rank">0{i + 1}</div><div className="topic-main"><b>{trend.topic}</b><small>{trend.translation} · {trend.category}</small></div><div className="topic-growth"><b>+{trend.growth}%</b><small>growth</small></div></div>)}</div></section>
-    <section className="panel ai-panel"><div className="ai-header"><div className="ai-icon"><Sparkles size={18} /></div><span className="soft-pill purple-pill">AI insight · Demo</span></div><h3>Your next content opportunity</h3><p>Technology topics are gaining attention in this sample dataset. Consider a short comparison video with practical buying tips.</p><div className="ai-suggestion">Suggested format <b>Short video · 45–60 sec</b></div><button className="button button-ghost" onClick={() => window.location.assign('/ideas')}>Generate content ideas <ArrowUpRight size={15} /></button></section></div>
-    <section className="panel"><div className="panel-header"><div><h3>Top performing content</h3><p>Your best posts in the selected period · Sample data</p></div><a href="/analytics" className="text-link">View analytics <ArrowUpRight size={14} /></a></div><div className="table-wrap"><table><thead><tr><th>CONTENT</th><th>PLATFORM</th><th>VIEWS</th><th>ENGAGEMENT</th><th>DATA</th></tr></thead><tbody>{topPosts.map((post) => <tr key={post.title}><td><div className="post-title"><div className="post-thumb"><Eye size={17} /></div><b>{post.title}</b></div></td><td>{post.platform}</td><td>{post.views}</td><td>{post.engagement}</td><td><span className="demo-tag">Demo</span></td></tr>)}</tbody></table></div></section>
-  </div>;
+  );
 }
