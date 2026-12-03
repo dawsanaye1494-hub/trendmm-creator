@@ -556,7 +556,7 @@ export function SettingsPage() {
     try {
       const ok = importWorkspaceJson(await file.text());
       if (!ok) throw new Error('The file is not a valid TrendMM Creator workspace export.');
-      setProfile(useWorkspaceProfileFallback());
+      setProfile(getImportedProfileFromStorage());
       setMessage('Workspace data imported.');
       setError('');
     } catch (cause) {
@@ -566,7 +566,7 @@ export function SettingsPage() {
     }
   }
 
-  function useWorkspaceProfileFallback() {
+  function getImportedProfileFromStorage() {
     try {
       const raw = localStorage.getItem('trendmm-creator.workspace.v1');
       if (raw) {
