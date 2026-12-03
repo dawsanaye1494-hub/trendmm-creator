@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Facebook, Globe2, Music2, Search, Youtube, AlertCircle, ExternalLink, Clock3, BookmarkCheck, Trash2 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { createId, updateWorkspace, useWorkspace } from '../lib/workspace';
