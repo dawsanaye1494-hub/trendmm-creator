@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import {
   Activity, BarChart3, Bell, CalendarDays, Clapperboard, Compass, FileText,
-  Lightbulb, MessageCircle, Settings, Sparkles, Tags, Users,
+  Lightbulb, MessageCircle, Settings, Sparkles, Tags, Users, Telescope,
 } from 'lucide-react';
 import { useWorkspace } from '../lib/workspace';
 
@@ -9,6 +9,7 @@ const links = [
   { to: '/dashboard', label: 'Overview', icon: BarChart3 },
   { to: '/accounts', label: 'Social Accounts', icon: Users },
   { to: '/trends', label: 'Trend Explorer', icon: Compass },
+  { to: '/auto-research', label: 'Auto Research', icon: Telescope },
   { to: '/ideas', label: 'Content Ideas', icon: Lightbulb },
   { to: '/script-writer', label: 'Script Writer', icon: FileText },
   { to: '/analytics', label: 'Content Analytics', icon: Activity },
