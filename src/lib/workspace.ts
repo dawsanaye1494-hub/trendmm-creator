@@ -67,6 +67,7 @@ export type ResearchSourceReport = {
   answer: string | null;
   results: ResearchResult[];
   resultCount: number;
+  creditsUsed?: number | null;
   error?: string;
 };
 
@@ -77,6 +78,7 @@ export type SavedResearchReport = {
   timeRange: 'day' | 'week' | 'month' | 'year' | 'any';
   researchedAt: string;
   totalResults: number;
+  totalCredits?: number;
   searches: ResearchSourceReport[];
   coverageNote: string;
   sourceNote: string;
