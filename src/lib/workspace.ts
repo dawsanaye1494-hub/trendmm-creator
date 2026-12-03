@@ -112,6 +112,7 @@ function readWorkspace(): WorkspaceData {
 }
 
 let snapshot = readWorkspace();
+const serverSnapshot = emptyWorkspace();
 const listeners = new Set<() => void>();
 
 function notify() {
@@ -138,7 +139,7 @@ function getSnapshot() {
 }
 
 export function useWorkspace() {
-  return useSyncExternalStore(subscribe, getSnapshot, emptyWorkspace);
+  return useSyncExternalStore(subscribe, getSnapshot, () => serverSnapshot);
 }
 
 export function updateWorkspace(updater: (current: WorkspaceData) => WorkspaceData) {
