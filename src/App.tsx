@@ -27,5 +27,5 @@ export default function App() {
     <Route path="/notifications" element={<NotificationsPage />} />
     <Route path="/settings" element={<SettingsPage />} />
     <Route path="*" element={<Navigate to="/dashboard" replace />} />
-  </Routes><footer className="app-footer">TrendMM Creator <span>·</span> Myanmar creator intelligence <span>·</span> Demo environment</footer></div></main></div>;
+  </Routes><footer className="app-footer">TrendMM Creator <span>·</span> Myanmar creator intelligence <span>·</span> Local workspace · browser-saved</footer></div></main></div>;
 }

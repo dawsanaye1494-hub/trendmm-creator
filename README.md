@@ -2,18 +2,19 @@
 
 A GitHub-ready starter application for Myanmar and English content creators. TrendMM Creator is designed to help YouTube, Facebook, TikTok and Instagram creators explore topics, plan content and understand their own authorized account analytics.
 
-> **Current status:** This repository is a starter scaffold and interactive UI prototype. The dashboard uses explicitly labelled demo data. Real social OAuth, provider permissions, live data synchronization, persistent content workflows and an AI provider adapter still need to be configured and implemented. Do not treat the sample numbers as real platform analytics.
+> **Current status:** The frontend now includes a usable local-first creator workspace. Topics, content ideas, script drafts, the publishing plan and creator profile are saved in the current browser and can be exported/imported. Trend Explorer can load YouTube's public most-popular video chart for Myanmar when a restricted YouTube Data API key is configured. Private social-account analytics, cross-device sync, social OAuth, AI-model generation and automatic publishing are not yet implemented.
 
-## Features included in this starter
+## Features available now
 
-- React + TypeScript + Vite responsive creator dashboard
-- Navigation and starter pages for accounts, trends, ideas, scripts, analytics, audience, calendar, coach and settings
-- Myanmar Unicode and English content examples
-- Explicit demo-data labels
-- Supabase client configuration placeholder
-- Initial PostgreSQL schema and Row Level Security policies
-- Edge Function placeholders for integration status and AI content generation
-- GitHub Actions workflow for type checking, linting and production build
+- Responsive React + TypeScript + Vite creator workspace
+- Local browser persistence for tracked topics, ideas, script drafts, calendar entries and creator profile
+- Template-based idea starters and editable Myanmar, English and bilingual script outlines
+- Content status management and publishing plan calendar
+- JSON export/import for workspace backups
+- Live public YouTube most-popular videos for region MM through the YouTube Data API v3 (requires your API key)
+- Empty/connection states instead of fabricated account analytics
+- Supabase client/schema starter for a later authenticated, multi-device version
+- GitHub Actions build and GitHub Pages deployment workflows
 
 ## Tech stack
 
@@ -35,7 +36,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open the local URL printed by Vite. The UI runs in demo mode without Supabase credentials.
+Open the local URL printed by Vite. The local-first workspace works without Supabase credentials. Data is stored in your browser's local storage, so it stays on that browser and is not automatically synced to another device. Use **Settings → Export workspace JSON** to back it up.
 
 To create a production build:
 
@@ -53,7 +54,29 @@ npm run build
 4. Enable the authentication providers you intend to support.
 5. Review and test every RLS policy before importing real user data.
 
-The frontend does not currently implement full authentication screens or persistent CRUD workflows. `src/lib/supabase.ts` only initializes the client when the public configuration is present.
+The app does not yet use Supabase for login, cloud persistence or workspace synchronization. The current workspace store is browser-local. Supabase is a future step for accounts, multi-device sync and server-side provider secrets.
+
+
+## Enable live public YouTube research
+
+1. Open the Google Cloud Console and create or select a project.
+2. Enable **YouTube Data API v3** for the project.
+3. Create an API key under **APIs & Services → Credentials**.
+4. Restrict the key to the YouTube Data API and to your website referrer:
+   `https://dawsanaye1494-hub.github.io/*`
+5. In TrendMM Creator, open **Settings → YouTube public research**, paste the key and save it for the current browser tab session.
+6. Open **Trend Explorer** and select **Load Myanmar popular videos**.
+
+The API key is used by the browser for public video metadata and is visible to browser users, so it must be restricted. Do not put an unrestricted key into the app. The chart is YouTube's public popularity list for region MM; it is not a complete list of Myanmar trends and does not provide private channel analytics. Results depend on YouTube chart availability for the selected region.
+
+## Current product limitations
+
+- Browser-local data is not login-protected or synced across devices. Export a JSON backup before clearing site data or changing browsers.
+- Idea and script starters use fixed templates. They are editable, but no AI model is called yet.
+- YouTube public popularity research is the only live provider source. A YouTube API key does not grant access to private channel analytics.
+- Facebook, TikTok and Instagram account connections need approved OAuth scopes, server-side token handling and provider review.
+- The calendar is a planning tool only. It does not publish or schedule posts on social networks.
+- Analytics and audience sections stay empty until authorized platform data is connected; the application intentionally avoids fabricated metrics.
 
 ## Edge Functions
 
