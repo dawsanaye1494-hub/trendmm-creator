@@ -2,7 +2,7 @@
 
 A GitHub-ready starter application for Myanmar and English content creators. TrendMM Creator is designed to help YouTube, Facebook, TikTok and Instagram creators explore topics, plan content and understand their own authorized account analytics.
 
-> **Current status:** The frontend now includes a usable local-first creator workspace. Topics, content ideas, script drafts, the publishing plan and creator profile are saved in the current browser and can be exported/imported. Trend Explorer can load YouTube's public most-popular video chart for Myanmar when a restricted YouTube Data API key is configured. Private social-account analytics, cross-device sync, social OAuth, AI-model generation and automatic publishing are not yet implemented.
+> **Current status:** The frontend now includes a usable local-first creator workspace. Topics, content ideas, script drafts, the publishing plan and creator profile are saved in the current browser and can be exported/imported. Trend Explorer can load YouTube's public most-popular video chart for Myanmar when a restricted YouTube Data API key is configured. Auto Research can search public web-indexed pages across the internet, YouTube, Facebook and TikTok when Supabase Edge Functions and the server-side Tavily key are configured. Private social-account analytics, cross-device sync, social OAuth, AI-model generation and automatic publishing are not yet implemented.
 
 ## Features available now
 
