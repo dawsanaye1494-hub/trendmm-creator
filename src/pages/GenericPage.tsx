@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import {
   AlertCircle, BookmarkPlus, CalendarDays, CheckCircle2, Copy, Download, ExternalLink,
   Facebook, FileText, Instagram, KeyRound, Lightbulb, Plus, Save, Search, Sparkles,
@@ -489,7 +490,7 @@ export function CalendarPage() {
 
 export function CoachPage() {
   const workspace = useWorkspace();
-  const tips = [];
+  const tips: string[] = [];
   if (workspace.topics.length === 0) tips.push('Save two or three topics you want to research. Compare the public videos and note which topics fit your audience.');
   if (workspace.ideas.length > 0 && workspace.drafts.length === 0) tips.push('Turn one saved idea into a script outline, then add your own examples and sources.');
   if (workspace.drafts.length > 0 && workspace.calendar.length === 0) tips.push('Choose a publishing date for one of your scripts so it moves from an idea into a plan.');
@@ -549,7 +550,7 @@ export function SettingsPage() {
     URL.revokeObjectURL(url);
   }
 
-  async function importData(event: React.ChangeEvent<HTMLInputElement>) {
+  async function importData(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
     try {
