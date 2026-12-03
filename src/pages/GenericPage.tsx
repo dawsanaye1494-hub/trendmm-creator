@@ -582,7 +582,7 @@ export function SettingsPage() {
   }
 
   function deleteAllData() {
-    if (!window.confirm('Delete all ideas, scripts, tracked topics, calendar entries and profile data from this browser? Export a backup first if you need one.')) return;
+    if (!window.confirm('Delete all ideas, scripts, tracked topics, saved research reports, calendar entries and profile data from this browser? Export a backup first if you need one.')) return;
     clearWorkspace();
     setProfile({ displayName: 'Creator', niche: '', audience: '', language: 'my' });
     setMessage('Local workspace data cleared.');
@@ -615,12 +615,12 @@ export function SettingsPage() {
       </section>
 
       <section className="panel">
-        <div className="panel-header"><div><h3>Backup and restore</h3><p>Download your local work or import a previous export.</p></div></div>
+        <div className="panel-header"><div><h3>Backup and restore</h3><p>Download your local work and saved research reports or import a previous export.</p></div></div>
         <div className="backup-actions">
           <button className="button button-secondary" onClick={exportData}><Download size={15} /> Export workspace JSON</button>
           <label className="button button-secondary upload-button"><Upload size={15} /> Import workspace JSON<input type="file" accept="application/json,.json" onChange={importData} /></label>
         </div>
-        <div className="data-summary"><span>{workspace.topics.length} topics</span><span>{workspace.ideas.length} ideas</span><span>{workspace.drafts.length} scripts</span><span>{workspace.calendar.length} calendar items</span></div>
+        <div className="data-summary"><span>{workspace.topics.length} topics</span><span>{workspace.ideas.length} ideas</span><span>{workspace.drafts.length} scripts</span><span>{workspace.calendar.length} calendar items</span><span>{workspace.researchReports.length} research reports</span></div>
       </section>
       <section className="panel danger-zone">
         <div><h3>Delete local workspace</h3><p>This permanently removes saved topics, ideas, scripts, calendar items and profile data from this browser.</p></div>
